@@ -345,6 +345,44 @@ footer .sub{color:rgba(255,255,255,.62);max-width:56ch;font-size:17px;margin:0 0
   .rv{opacity:1!important;transform:none!important}
   section{padding:16px 0}
 }
+
+/* Optional analytics: equal choices, no tracking before consent. */
+[hidden]{display:none!important}
+.analytics-choice{position:fixed;z-index:110;left:24px;right:24px;bottom:24px;
+  max-width:1080px;margin:auto;padding:20px 24px;background:var(--surf);color:var(--ink);
+  border:1px solid var(--line2);border-radius:16px;display:flex;align-items:center;gap:24px;
+  box-shadow:0 16px 48px -24px rgba(20,23,28,.3)}
+.analytics-choice .copy{flex:1;min-width:0}
+.analytics-choice h2{font-size:18px;letter-spacing:-.02em;margin:0 0 6px}
+.analytics-choice p{font-size:14px;line-height:1.5;color:var(--ink2);margin:0}
+.analytics-actions{display:flex;flex-wrap:wrap;gap:10px;flex-shrink:0}
+.analytics-actions .btn{min-width:96px;justify-content:center;transform:none;box-shadow:none}
+.privacy-link{font:inherit;color:var(--navy);background:none;border:0;padding:0;cursor:pointer;
+  text-decoration:underline;text-underline-offset:3px}
+.fbot .privacy-link{color:inherit;letter-spacing:inherit}
+.privacy-link:hover{color:var(--accent)}
+.analytics-choice :focus-visible,.privacy-dialog :focus-visible,.fbot button:focus-visible{
+  outline:2px solid var(--navy);outline-offset:4px}
+.fbot button:focus-visible{outline-color:var(--paper)}
+.privacy-dialog{width:min(620px,calc(100% - 32px));max-height:85vh;overflow:auto;padding:28px;
+  border:1px solid var(--line2);border-radius:16px;background:var(--paper);color:var(--ink);
+  font-family:var(--body);line-height:1.6}
+.privacy-dialog::backdrop{background:rgba(20,23,28,.5)}
+.privacy-dialog .dialog-top{display:flex;align-items:center;justify-content:space-between;gap:20px}
+.privacy-dialog h2{font-size:26px}
+.privacy-dialog h3{font-size:16px;margin:24px 0 8px}
+.privacy-dialog p,.privacy-dialog li{font-size:14px;color:var(--ink2)}
+.privacy-dialog ul{padding-left:20px}
+.privacy-dialog .analytics-actions{margin-top:18px}
+.privacy-dialog .close-dialog{font:inherit;font-size:14px;background:none;border:1px solid var(--line2);
+  padding:7px 12px;border-radius:8px;color:var(--ink);cursor:pointer}
+.privacy-dialog .choice-status{font-weight:600;color:var(--ink)}
+@media(max-width:640px){
+  .analytics-choice{left:12px;right:12px;bottom:12px;padding:18px;flex-direction:column;align-items:stretch;gap:14px}
+  .analytics-choice .analytics-actions .btn{flex:1}
+  .privacy-dialog{padding:22px}
+}
+@media print{.analytics-choice,.privacy-dialog,.fbot .privacy-link{display:none!important}}
 </style>
 </head>
 <body>
@@ -373,7 +411,7 @@ footer .sub{color:rgba(255,255,255,.62);max-width:56ch;font-size:17px;margin:0 0
       <div>
       <div class="pill rv"><span class="dot"></span> Open to Business Analyst &amp; Data Analyst roles</div>
     <div class="kicker rv">Business Analyst, Amazon &middot; Hyderabad</div>
-    <h1 id="h1">
+    <h1 id="h1" tabindex="-1">
       <span class="ln"><span class="w">I make operations</span></span>
       <span class="ln"><span class="w hl">measurable</span><span class="w">, then</span></span>
       <span class="ln"><span class="w hl">automatic</span><span class="w dotgold">.</span></span>
@@ -712,10 +750,159 @@ footer .sub{color:rgba(255,255,255,.62);max-width:56ch;font-size:17px;margin:0 0
     </div>
     <div class="fbot">
       <div>MVN BHARATH KUMAR &mdash; BUSINESS ANALYST &middot; HYDERABAD, INDIA</div>
+      <button type="button" class="privacy-link" data-open-privacy>Privacy &amp; analytics</button>
       <a class="up" href="#top">BACK TO TOP &nbsp;&uarr;</a>
     </div>
   </div>
 </footer>
+
+<div class="analytics-choice" id="analytics-choice" role="region" aria-labelledby="analytics-choice-title" hidden>
+  <div class="copy">
+    <h2 id="analytics-choice-title">Optional analytics</h2>
+    <p>May I use Google Analytics to measure visits, time on this page and link clicks?
+      Tracking stays off unless you accept. <button type="button" class="privacy-link" data-open-privacy>Privacy details</button></p>
+  </div>
+  <div class="analytics-actions">
+    <button type="button" class="btn g sm" data-analytics-choice="accepted">Accept</button>
+    <button type="button" class="btn g sm" data-analytics-choice="rejected">Reject</button>
+  </div>
+</div>
+<dialog class="privacy-dialog" id="privacy-dialog" aria-labelledby="privacy-title">
+  <div class="dialog-top">
+    <h2 id="privacy-title">Privacy &amp; analytics</h2>
+    <button type="button" class="close-dialog" id="close-privacy" autofocus>Close</button>
+  </div>
+  <p>This personal portfolio is operated by MVN Bharath Kumar.
+    Contact: <a class="privacy-link" href="mailto:bharathkumar.jobcareer@gmail.com">bharathkumar.jobcareer@gmail.com</a>.</p>
+  <h3>Optional Google Analytics</h3>
+  <p>If you accept, Google Analytics 4 measures page views, page-in-focus time, approximate location,
+    device and browser information, scrolls, and clicks on the r&eacute;sum&eacute; PDF and external links.
+    A PDF click does not show whether the document was read.</p>
+  <p>Analytics uses cookies containing browser identifiers. It does not tell me your name or email.
+    Advertising storage, advertising personalization and Google signals are disabled in this page&rsquo;s configuration.
+    No Analytics script or Analytics request is sent before you accept, or when you reject.</p>
+  <p>Your choice is saved in this browser for six months. Analytics cookies are configured to expire six months
+    after their latest update. Rejecting later disables collection and clears this portfolio&rsquo;s Analytics cookies;
+    it does not erase data already collected. You can change your choice using this footer&rsquo;s
+    &ldquo;Privacy &amp; analytics&rdquo; button. If your browser cannot save the choice, it lasts only for this visit.</p>
+  <p>Data is processed by Google and may be processed outside your country.
+    See <a class="privacy-link" href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google&rsquo;s Privacy Policy</a>.</p>
+  <h3>Other services</h3>
+  <p>GitHub Pages hosts this site and may process request information to operate it.
+    Fonts load from Google Fonts, which receives the network information needed to serve them, even if you reject analytics.
+    Contact buttons open your email or phone app; this page has no contact form.</p>
+  <p class="choice-status" id="analytics-status" aria-live="polite">Analytics is off.</p>
+  <div class="analytics-actions">
+    <button type="button" class="btn g sm" data-analytics-choice="accepted">Accept analytics</button>
+    <button type="button" class="btn g sm" data-analytics-choice="rejected">Reject analytics</button>
+  </div>
+</dialog>
+<script id="portfolio-analytics">
+(function(){
+  "use strict";
+  var ID = "G-77TJSERXC6";
+  var KEY = "portfolio-analytics-consent-v1";
+  var TTL = 180 * 24 * 60 * 60 * 1000;
+  var live = location.protocol === "https:" && location.hostname === "bharathkumarmvn.github.io" &&
+    location.pathname.indexOf("/portfolio/") === 0;
+  var banner = document.getElementById("analytics-choice");
+  var dialog = document.getElementById("privacy-dialog");
+  var status = document.getElementById("analytics-status");
+  var choice = null, started = false, dialogOpener = null;
+  window["ga-disable-" + ID] = true;
+
+  function clearCookies(){
+    // Only remove this portfolio's path-scoped GA cookies, not cookies for other GitHub Pages projects.
+    ["_ga", "_ga_77TJSERXC6"].forEach(function(name){
+      document.cookie = name + "=; Max-Age=0; path=/portfolio/; SameSite=Lax; Secure";
+    });
+  }
+  function readChoice(){
+    try {
+      var value = JSON.parse(localStorage.getItem(KEY));
+      if (value && (value.choice === "accepted" || value.choice === "rejected") &&
+          typeof value.expires === "number" && value.expires > Date.now() && value.expires <= Date.now() + TTL + 60000) {
+        return value.choice;
+      }
+      localStorage.removeItem(KEY);
+    } catch(e) { /* No storage: analytics remains opt-in for this visit. */ }
+    return null;
+  }
+  function updateUI(){
+    banner.hidden = choice !== null;
+    status.textContent = choice === "accepted" ? (live ? "Analytics is on." : "Analytics is off in this local preview.") :
+      (choice === "rejected" ? "Analytics is off. You rejected analytics." : "Analytics is off. No choice saved.");
+  }
+  function start(){
+    if (choice !== "accepted" || !live) return;
+    if (started) {window["ga-disable-" + ID] = false; return;}
+    started = true;
+    window["ga-disable-" + ID] = false;
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function(){window.dataLayer.push(arguments);};
+    window.gtag("consent", "default", {
+      analytics_storage: "denied", ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied"
+    });
+    window.gtag("consent", "update", {analytics_storage: "granted"});
+    window.gtag("set", {
+      allow_google_signals: false,
+      allow_ad_personalization_signals: false,
+      cookie_domain: "none",
+      cookie_path: "/portfolio/",
+      cookie_expires: TTL / 1000
+    });
+    window.gtag("js", new Date());
+    window.gtag("config", ID, {
+      allow_google_signals: false,
+      allow_ad_personalization_signals: false,
+      cookie_domain: "none",
+      cookie_path: "/portfolio/",
+      cookie_expires: TTL / 1000
+    });
+    var script = document.createElement("script");
+    script.async = true;
+    script.id = "ga4-tag";
+    script.src = "https://www.googletagmanager.com/gtag/js?id=" + ID;
+    document.head.appendChild(script);
+  }
+  function stop(reloadAllowed){
+    var wasStarted = started;
+    // Block GA before cleanup/reload. Do not send a consent-update ping on rejection.
+    window["ga-disable-" + ID] = true;
+    if (window.dataLayer) window.dataLayer.length = 0;
+    clearCookies();
+    if (wasStarted && reloadAllowed !== false) location.reload();
+  }
+  function setChoice(value){
+    var restoreToHeading = banner.contains(document.activeElement) ||
+      (dialog.open && dialogOpener && banner.contains(dialogOpener));
+    choice = value;
+    var saved = false;
+    try {localStorage.setItem(KEY, JSON.stringify({choice:value, expires:Date.now() + TTL})); saved = true;} catch(e) {}
+    if (dialog.open) dialog.close();
+    updateUI();
+    if (restoreToHeading) document.getElementById("h1").focus({preventScroll:true});
+    if (value === "accepted") start(); else stop(saved);
+  }
+  choice = readChoice();
+  if (choice !== "accepted") clearCookies();
+  updateUI();
+  document.querySelectorAll("[data-analytics-choice]").forEach(function(button){
+    button.addEventListener("click", function(){setChoice(button.getAttribute("data-analytics-choice"));});
+  });
+  document.querySelectorAll("[data-open-privacy]").forEach(function(button){
+    button.addEventListener("click", function(){dialogOpener = button; dialog.showModal();});
+  });
+  document.getElementById("close-privacy").addEventListener("click", function(){dialog.close();});
+  window.addEventListener("storage", function(event){
+    if (event.key !== KEY && event.key !== null) return;
+    choice = readChoice();
+    updateUI();
+    if (choice === "accepted") start(); else stop();
+  });
+  start();
+})();
+</script>
 <script>
 (function(){
   "use strict";
